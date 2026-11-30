@@ -1,0 +1,5 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/cache_demo_web.json

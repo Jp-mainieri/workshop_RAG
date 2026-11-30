@@ -1,0 +1,9 @@
+# Versões sem pin de propósito: ainda não foram testadas em ambiente limpo.
+# Depois de rodar tudo uma vez no Colab, trave as versões com `pip freeze`.
+numpy
+pandas
+rank-bm25
+sentence-transformers
+openai
+requests
+python-dotenv
