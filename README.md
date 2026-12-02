@@ -74,3 +74,7 @@ Há dois gabaritos, com propósitos diferentes: `03. Avaliação de Recuperaçã
 - O modelo de embeddings é em inglês e a base está em português; a avaliação do bloco 03 ajuda a observar esse efeito.
 - Os blocos 00, 04, 05 e 07 chamam o LLM e consomem a cota da sua chave. O bloco 05 faz cerca de 10 chamadas por execução.
 - A base é fictícia e pequena (poucas páginas), então o Recall tende a ficar alto.
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
