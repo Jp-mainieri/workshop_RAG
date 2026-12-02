@@ -2,7 +2,7 @@
 
 Repositório para **dar fork e aprender fazendo**. Um único projeto, uma única base de conhecimento (a lanchonete **fictícia** Bigode Faminto), 5 notebooks principais e uma demo do instrutor.
 
-> **Status:** implementação e artefatos de chunking validados no ambiente virtual do projeto. Os notebooks que chamam um LLM ainda precisam ser executados com as credenciais do provedor configuradas.
+> **Status:** implementação e artefatos de chunking validados no ambiente virtual do projeto; a integração Firecrawl da demonstração também foi testada. Ainda falta validar os notebooks com LLM em um Colab limpo e com as credenciais configuradas.
 
 ## Como usar
 
@@ -43,8 +43,8 @@ As funções ficam em `src/rag.py` para os notebooks serem curtos; leia o arquiv
 - [ ] Rodar os dois notebooks de chunking e confirmar os arquivos em `data/processed/` e `data/chromadb/`.
 - [ ] Rodar os 5 notebooks principais, do início ao fim, em um **Colab novo** (sem nada instalado) e anotar o tempo de cada um.
 - [ ] Decidir como os participantes terão LLM: chave própria, chave compartilhada **com limite de gasto**, ou modelo local. Não publique chave em lugar nenhum.
-- [ ] Rodar `05_demo_web_firecrawl` com internet para gerar `data/cache_demo_web.json` (plano B se a rede falhar). O cache não vai para o Git.
-- [ ] Conferir o formato de resposta da API do Firecrawl em `src/web.py` (escrito de acordo com a documentação, **não testado**).
+- [x] Rodar `05_demo_web_firecrawl` com internet e gerar `data/cache_demo_web.json` (plano B se a rede falhar). O cache é local, não vai para o Git, e precisa estar disponível no ambiente da demonstração.
+- [x] Conferir o formato de resposta da API do Firecrawl em `src/web.py`; a integração foi testada com a API real.
 - [ ] Rodar `pip freeze` no Colab que funcionou e travar as versões em `requirements.txt`.
 - [ ] Baixar o modelo de embeddings uma vez antes (o download em sala, com muita gente, costuma travar).
 - [ ] Criar uma tag (por exemplo `workshop-terca`) e não mudar mais nada depois dela.

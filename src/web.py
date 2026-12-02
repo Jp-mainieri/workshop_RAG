@@ -2,8 +2,6 @@
 
 Os resultados saem no mesmo formato dos chunks, então rag.montar_contexto e
 rag.responder funcionam sem mudanças.
-
-Não testado contra a API real: confira o formato da resposta na documentação do Firecrawl.
 """
 import json
 import os
