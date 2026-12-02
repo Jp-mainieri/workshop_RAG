@@ -37,18 +37,6 @@ scripts/     validar_gabarito.py (não precisa de LLM nem de embeddings)
 
 As funções ficam em `src/rag.py` para os notebooks serem curtos; leia o arquivo depois: cada função é pequena de propósito. A base em Markdown foi extraída do PDF fictício fornecido para o workshop, mantendo os títulos e parágrafos para facilitar chunking e busca.
 
-## Checklist do instrutor (antes de terça)
-
-- [ ] `python scripts/validar_gabarito.py` passa (deve confirmar as 10 perguntas cobertas pelas duas estratégias).
-- [ ] Rodar os dois notebooks de chunking e confirmar os arquivos em `data/processed/` e `data/chromadb/`.
-- [ ] Rodar os 5 notebooks principais, do início ao fim, em um **Colab novo** (sem nada instalado) e anotar o tempo de cada um.
-- [ ] Decidir como os participantes terão LLM: chave própria, chave compartilhada **com limite de gasto**, ou modelo local. Não publique chave em lugar nenhum.
-- [x] Rodar `05_demo_web_firecrawl` com internet e gerar `data/cache_demo_web.json` (plano B se a rede falhar). O cache é local, não vai para o Git, e precisa estar disponível no ambiente da demonstração.
-- [x] Conferir o formato de resposta da API do Firecrawl em `src/web.py`; a integração foi testada com a API real.
-- [ ] Rodar `pip freeze` no Colab que funcionou e travar as versões em `requirements.txt`.
-- [ ] Baixar o modelo de embeddings uma vez antes (o download em sala, com muita gente, costuma travar).
-- [ ] Criar uma tag (por exemplo `workshop-terca`) e não mudar mais nada depois dela.
-
 ## Limitações conhecidas
 
 - O gabarito tem 10 perguntas: serve para aprender, não para concluir qual técnica é melhor em geral.
