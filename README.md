@@ -15,9 +15,9 @@ Repositório para **dar fork e aprender fazendo**. Um único projeto, uma única
 
 | Notebook | Blocos | Abrir |
 |---|---|---|
-| `01_base_e_chunking` | 00 e 01: RAG sem e com base; agentes com ferramenta; estratégias de chunking | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/01_base_e_chunking.ipynb) |
-| `chunking_paragrafos` | Bloco 01: chunking por parágrafos com limite de tokens | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/chunking_paragrafos.ipynb) |
-| `chunking_tamanho_fixo_overlap` | Bloco 01: chunking por tamanho fixo com overlap | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/chunking_tamanho_fixo_overlap.ipynb) |
+| `00_chunking_paragrafos` | Preparação: chunking por parágrafos com limite de tokens | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/00_chunking_paragrafos.ipynb) |
+| `00_chunking_tamanho_fixo_overlap` | Preparação: chunking por tamanho fixo com overlap | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/00_chunking_tamanho_fixo_overlap.ipynb) |
+| `01_base_e_rag` | Bloco 00: RAG sem e com base; introdução a agentes com ferramentas | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/01_base_e_rag.ipynb) |
 | `02_recuperacao_e_avaliacao` | 02 e 03: semântica, BM25, híbrida; P@K, R@K, MRR, NDCG | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/02_recuperacao_e_avaliacao.ipynb) |
 | `03_geracao_e_falhas` | 04 e 06: prompts, recusa, documentos conflitantes, prompt injection | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/03_geracao_e_falhas.ipynb) |
 | `04_desafio` | 07: desafio integrador em duplas | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/04_desafio.ipynb) |
