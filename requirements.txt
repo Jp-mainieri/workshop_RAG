@@ -1,4 +1,8 @@
-pymupdf 
-chromadb 
+pymupdf
+chromadb
 sentence-transformers
 rank-bm25
+pandas
+openai
+requests
+python-dotenv

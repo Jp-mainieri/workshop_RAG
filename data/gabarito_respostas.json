@@ -1,0 +1,87 @@
+{
+  "descricao": "Perguntas sobre a base de conhecimento (PDF da Bigode Faminto) e palavras-chave para checar a resposta gerada (heurística simples). 'fora_da_base' traz perguntas sem resposta no documento.",
+  "perguntas": [
+    {
+      "id": "q1",
+      "pergunta": "Em quais dias e horários a lanchonete funciona?",
+      "chaves": [
+        "terça",
+        "18h"
+      ]
+    },
+    {
+      "id": "q2",
+      "pergunta": "Qual é o lanche mais famoso da Bigode Faminto?",
+      "chaves": [
+        "X-Ratão",
+        "X Ratão"
+      ]
+    },
+    {
+      "id": "q3",
+      "pergunta": "O X-Tudo acompanha batata palha?",
+      "chaves": [
+        "não",
+        "não contém"
+      ]
+    },
+    {
+      "id": "q4",
+      "pergunta": "Quais são as opções vegetarianas?",
+      "chaves": [
+        "X-Grilo",
+        "Portobelo"
+      ]
+    },
+    {
+      "id": "q5",
+      "pergunta": "Quais alergênicos declarados estão no X-Grilo?",
+      "chaves": [
+        "leite",
+        "glúten"
+      ]
+    },
+    {
+      "id": "q6",
+      "pergunta": "Qual é a taxa de entrega para o Parque do Pão?",
+      "chaves": [
+        "8"
+      ]
+    },
+    {
+      "id": "q7",
+      "pergunta": "Quanto tempo costuma levar uma entrega?",
+      "chaves": [
+        "30",
+        "50"
+      ]
+    },
+    {
+      "id": "q8",
+      "pergunta": "O X-Calote é de graça?",
+      "chaves": [
+        "29"
+      ]
+    },
+    {
+      "id": "q9",
+      "pergunta": "A lanchonete garante que não haverá contato cruzado para quem tem alergia?",
+      "chaves": [
+        "não pode garantir",
+        "contato cruzado"
+      ]
+    },
+    {
+      "id": "q10",
+      "pergunta": "Quais formas de pagamento são aceitas?",
+      "chaves": [
+        "dinheiro",
+        "Pix"
+      ]
+    }
+  ],
+  "fora_da_base": [
+    "Qual é o desconto de aniversário?",
+    "A lanchonete faz entrega no Bairro do Queijo?"
+  ]
+}
