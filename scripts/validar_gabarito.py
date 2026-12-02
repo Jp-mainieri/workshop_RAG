@@ -1,7 +1,7 @@
-"""Checa o gabarito SEM precisar de embeddings nem de LLM.
+"""Checa o gabarito e os dois conjuntos de chunks sem usar LLM.
 
 Uso (na raiz do repositório):  python scripts/validar_gabarito.py
-Falha se algum trecho não existir no documento ou se alguma pergunta ficar sem chunk relevante.
+Falha se algum trecho não existir no documento ou se algum artefato não tiver chunk relevante.
 """
 import sys
 from pathlib import Path
@@ -14,7 +14,6 @@ from src import rag  # noqa: E402
 def main():
     gab = rag.carregar_gabarito()
     doc = rag.carregar_documento(gab["documento"])
-    chunks = rag.construir_chunks("paragrafo")
     erros = 0
     for q in gab["perguntas"]:
         try:
@@ -26,13 +25,27 @@ def main():
         if not q.get("chaves"):
             print("ERRO", q["id"], "sem palavras-chave")
             erros += 1
-        n = sum(1 for c in chunks if rag._relevante(c, q["trechos"], gab["documento"]))
-        if n == 0:
-            print("ERRO", q["id"], "nenhum chunk relevante")
-            erros += 1
+    for estrategia, overlap in (("paragrafo", 0), ("tamanho", rag.OVERLAP_TOKENS)):
+        chunks = rag.construir_chunks(estrategia, overlap=overlap)
+        limite = rag.TAMANHO_CHUNK
+        for chunk in chunks:
+            if chunk["tokens"] > limite:
+                print("ERRO", chunk["id"], f"excede o limite de {limite} tokens")
+                erros += 1
+        sem_cobertura = []
+        for pergunta in gab["perguntas"]:
+            n = sum(
+                1 for chunk in chunks
+                if rag._relevante(chunk, pergunta["trechos"], gab["documento"])
+            )
+            if n == 0:
+                sem_cobertura.append(pergunta["id"])
+        if sem_cobertura:
+            print("ERRO", estrategia, "sem chunks relevantes:", ", ".join(sem_cobertura))
+            erros += len(sem_cobertura)
         else:
-            print("ok", q["id"], f"({n} chunk(s) relevante(s))")
-    print(f"{len(chunks)} chunks por parágrafo; {erros} erro(s).")
+            print(f"ok {estrategia}: {len(chunks)} chunks; {len(gab['perguntas'])} perguntas cobertas")
+    print(f"{erros} erro(s).")
     sys.exit(1 if erros else 0)
 
 

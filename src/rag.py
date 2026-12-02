@@ -15,7 +15,11 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 MODELO_EMBEDDING = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+DOCUMENTO_PDF = "Base de Conhecimento - Bigode Faminto.pdf"
+TAMANHO_CHUNK = 120
+OVERLAP_TOKENS = 30
 DATAS = {
+    DOCUMENTO_PDF: "2026-11",
     "base_bigode_faminto.md": "2026-11",
     "cardapio_antigo.md": "2024-01",
 }
@@ -59,6 +63,57 @@ def carregar_documento(nome="base_bigode_faminto.md"):
 
 def carregar_gabarito():
     return json.loads((DATA / "gabarito.json").read_text(encoding="utf-8"))
+
+
+def extrair_paginas_pdf(caminho=None):
+    """Extrai as páginas do PDF em blocos de texto separados por parágrafo."""
+    import pymupdf
+
+    pdf_path = Path(caminho) if caminho else DATA / "raw" / DOCUMENTO_PDF
+    if not pdf_path.is_file():
+        raise FileNotFoundError(f"Documento não encontrado: {pdf_path}")
+
+    with pymupdf.open(pdf_path) as pdf:
+        return [
+            {
+                "pagina": numero,
+                "texto": "\n\n".join(
+                    bloco[4].strip().replace("\n", " ")
+                    for bloco in pagina.get_text("blocks", sort=True)
+                    if bloco[4].strip()
+                ),
+            }
+            for numero, pagina in enumerate(pdf, start=1)
+        ]
+
+
+def limpar_texto_pdf(texto):
+    """Remove cabeçalhos, rodapés e quebras artificiais da extração do PDF."""
+    texto = re.sub(
+        r"Documento fictício para atividades educacionais de RAG\..*?"
+        r"recuperação de informações e geração de respostas\.",
+        "",
+        texto,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    texto = re.sub(
+        r"Bigode Faminto\s*[—–-]\s*Base de conhecimento fictícia\s*Página\s*\d+",
+        "",
+        texto,
+        flags=re.IGNORECASE,
+    )
+    texto = re.sub(r"-\s*\n\s*", "", texto)
+    texto = re.sub(r"[ \t]+", " ", texto)
+    linhas = [linha for linha in texto.splitlines() if not re.fullmatch(r"\s*\d+\s*", linha)]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(linhas)).strip()
+
+
+def limpar_paginas_pdf(paginas):
+    """Aplica a mesma limpeza às páginas usadas pelas duas estratégias."""
+    return [
+        {"pagina": item["pagina"], "texto": limpar_texto_pdf(item["texto"])}
+        for item in paginas
+    ]
 
 
 # ----------------------------------------------------------------------------
@@ -116,7 +171,194 @@ def adicionar_metadados(chunks, texto, fonte, data=None):
     return chunks
 
 
-def _carregar_chunks_processados(estrategia, tamanho=180, overlap=30):
+def carregar_tokenizer():
+    """Carrega o tokenizer do mesmo modelo usado para gerar embeddings."""
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(MODELO_EMBEDDING)
+    tokenizer.backend_tokenizer.no_truncation()
+    return tokenizer
+
+
+def _token_ids(texto, tokenizer):
+    backend = getattr(tokenizer, "backend_tokenizer", None)
+    if backend is not None:
+        return backend.encode(texto, add_special_tokens=False).ids
+    return tokenizer.convert_tokens_to_ids(tokenizer.tokenize(texto))
+
+
+def _contar_tokens(texto, tokenizer):
+    return len(_token_ids(texto, tokenizer))
+
+
+def _texto_com_secao(texto, secao):
+    return f"{secao}\n\n{texto}" if secao else texto
+
+
+def _novo_chunk(texto, pagina, metodo, tokenizer, tamanho, overlap, secao="",
+                inicio_token=None, fim_token=None):
+    metadados = {
+        "documento": DOCUMENTO_PDF,
+        "pagina": pagina,
+        "metodo": metodo,
+        "modelo_embedding": MODELO_EMBEDDING,
+        "tokens": _contar_tokens(texto, tokenizer),
+        "tamanho_chunk": tamanho,
+        "overlap_tokens": overlap,
+    }
+    if secao:
+        metadados["secao"] = secao
+    if inicio_token is not None:
+        metadados["inicio_token"] = inicio_token
+    if fim_token is not None:
+        metadados["fim_token"] = fim_token
+    return {"id": "", "texto": texto, "metadados": metadados}
+
+
+def _dividir_paragrafo(paragrafo, secao, limite, tokenizer):
+    prefixo = f"{secao}\n\n" if secao else ""
+    capacidade = limite - _contar_tokens(prefixo, tokenizer)
+    if capacidade <= 0:
+        raise ValueError("O caminho de títulos ocupa o limite máximo de tokens.")
+
+    tokens = _token_ids(paragrafo, tokenizer)
+    partes = []
+    inicio = 0
+    while inicio < len(tokens):
+        fim = min(inicio + capacidade, len(tokens))
+        while fim > inicio:
+            trecho = tokenizer.decode(tokens[inicio:fim], skip_special_tokens=True).strip()
+            texto = _texto_com_secao(trecho, secao)
+            if trecho and _contar_tokens(texto, tokenizer) <= limite:
+                break
+            fim -= 1
+        if fim == inicio:
+            raise ValueError("Não foi possível dividir o parágrafo dentro do limite de tokens.")
+        partes.append(texto)
+        inicio = fim
+    return partes
+
+
+def gerar_chunks_paragrafos_pdf(paginas, tamanho_maximo=TAMANHO_CHUNK, tokenizer=None):
+    """Agrupa parágrafos por página, preserva a hierarquia dos títulos e limita tokens."""
+    if tamanho_maximo <= 0:
+        raise ValueError("tamanho_maximo precisa ser maior que zero.")
+    tokenizer = tokenizer or carregar_tokenizer()
+    chunks = []
+    titulos = []
+    texto_atual = ""
+    pagina_atual = None
+
+    def adicionar(texto, pagina, secao):
+        chunk = _novo_chunk(
+            texto, pagina, "paragrafos", tokenizer, tamanho_maximo, 0, secao=secao
+        )
+        if chunk["metadados"]["tokens"] > tamanho_maximo:
+            raise ValueError("Um chunk excedeu tamanho_maximo.")
+        chunk["id"] = f"par_{len(chunks) + 1:04d}"
+        chunks.append(chunk)
+
+    def descarregar():
+        nonlocal texto_atual
+        if texto_atual:
+            secao = " > ".join(titulos)
+            adicionar(_texto_com_secao(texto_atual, secao), pagina_atual, secao)
+            texto_atual = ""
+
+    for item in paginas:
+        if pagina_atual is not None and pagina_atual != item["pagina"]:
+            descarregar()
+        pagina_atual = item["pagina"]
+
+        paragrafos = [
+            paragrafo.strip()
+            for paragrafo in re.split(r"\n\s*\n", item["texto"])
+            if paragrafo.strip()
+        ]
+        for paragrafo in paragrafos:
+            titulo = re.match(r"^(\d+(?:\.\d+)*\.?)\s+(.+)$", paragrafo)
+            if titulo:
+                descarregar()
+                numero = titulo.group(1).rstrip(".")
+                nivel = numero.count(".")
+                titulos = titulos[:nivel]
+                titulos.append(paragrafo)
+                continue
+
+            secao = " > ".join(titulos)
+            candidato = "\n\n".join(f for f in (texto_atual, paragrafo) if f)
+            if _contar_tokens(_texto_com_secao(candidato, secao), tokenizer) <= tamanho_maximo:
+                texto_atual = candidato
+                continue
+
+            descarregar()
+            texto_paragrafo = _texto_com_secao(paragrafo, secao)
+            if _contar_tokens(texto_paragrafo, tokenizer) <= tamanho_maximo:
+                texto_atual = paragrafo
+                continue
+
+            for parte in _dividir_paragrafo(paragrafo, secao, tamanho_maximo, tokenizer):
+                adicionar(parte, pagina_atual, secao)
+
+    descarregar()
+    return chunks
+
+
+def gerar_chunks_tamanho_overlap_pdf(paginas, tamanho=TAMANHO_CHUNK,
+                                    overlap=OVERLAP_TOKENS, tokenizer=None):
+    """Divide cada página em janelas de tokens com overlap e metadados uniformes."""
+    if tamanho <= 0:
+        raise ValueError("tamanho precisa ser maior que zero.")
+    if overlap < 0 or overlap >= tamanho:
+        raise ValueError("overlap precisa estar entre zero e tamanho - 1.")
+    tokenizer = tokenizer or carregar_tokenizer()
+    chunks = []
+
+    for item in paginas:
+        tokens = _token_ids(item["texto"], tokenizer)
+        inicio = 0
+        while inicio < len(tokens):
+            fim = min(inicio + tamanho, len(tokens))
+            while fim > inicio:
+                texto = tokenizer.decode(tokens[inicio:fim], skip_special_tokens=True).strip()
+                if texto and _contar_tokens(texto, tokenizer) <= tamanho:
+                    break
+                fim -= 1
+            if fim == inicio:
+                raise ValueError("Não foi possível gerar um chunk dentro do tamanho configurado.")
+            if texto:
+                chunk = _novo_chunk(
+                    texto, item["pagina"], "tamanho_overlap", tokenizer, tamanho, overlap,
+                    inicio_token=inicio, fim_token=fim,
+                )
+                if chunk["metadados"]["tokens"] > tamanho:
+                    raise ValueError("Um chunk excedeu o tamanho configurado.")
+                chunk["id"] = f"tam_{len(chunks) + 1:04d}"
+                chunks.append(chunk)
+            if fim == len(tokens):
+                break
+            inicio = fim - overlap
+    return chunks
+
+
+def salvar_chunks_processados(chunks, estrategia):
+    """Salva os chunks no artefato consumido por `construir_chunks`."""
+    arquivos_processados = {
+        "paragrafo": "chunks_paragrafos.json",
+        "tamanho": "chunks_tamanho_overlap.json",
+    }
+    if estrategia not in arquivos_processados:
+        raise ValueError("estrategia deve ser 'paragrafo' ou 'tamanho'")
+    caminho = DATA / "processed" / arquivos_processados[estrategia]
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(
+        json.dumps(chunks, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return caminho
+
+
+def _carregar_chunks_processados(estrategia, tamanho, overlap):
     arquivos_processados = {
         "paragrafo": "chunks_paragrafos.json",
         "tamanho": "chunks_tamanho_overlap.json",
@@ -130,31 +372,36 @@ def _carregar_chunks_processados(estrategia, tamanho=180, overlap=30):
     chunks = []
     for item in dados:
         metadados = dict(item.get("metadados", {}))
-        if not metadados:
-            metadados = {
-                chave: item[chave]
-                for chave in ("documento", "pagina", "metodo", "tokens")
-                if chave in item
-            }
-        if estrategia == "tamanho":
-            if metadados.get("tamanho_chunk") != tamanho or metadados.get("overlap_tokens") != overlap:
-                raise ValueError(
-                    f"{caminho.name} não corresponde a tamanho={tamanho}, overlap={overlap}; "
-                    "gere novamente os chunks no notebook de chunking com esses parâmetros."
-                )
-        documento = item.get("documento", metadados.get("documento"))
-        pagina = item.get("pagina", metadados.get("pagina"))
-        tokens = item.get("tokens", metadados.get("tamanho_tokens"))
-        fonte = documento or "Base de Conhecimento - Bigode Faminto.pdf"
-        metadados.setdefault("documento", documento)
-        metadados.setdefault("pagina", pagina)
+        for chave in ("documento", "pagina", "metodo", "tokens"):
+            if chave in item:
+                metadados.setdefault(chave, item[chave])
+        documento = metadados.get("documento", DOCUMENTO_PDF)
+        pagina = metadados.get("pagina")
+        tokens = metadados.get("tokens", metadados.get("tamanho_tokens"))
+        if not isinstance(tokens, int):
+            raise ValueError(f"{caminho.name} contém um chunk sem contagem inteira de tokens.")
+        if metadados.get("modelo_embedding") != MODELO_EMBEDDING:
+            raise ValueError(
+                f"{caminho.name} não foi gerado com {MODELO_EMBEDDING}; "
+                "reexecute o notebook de chunking."
+            )
+        if (metadados.get("tamanho_chunk") != tamanho
+                or metadados.get("overlap_tokens") != overlap):
+            raise ValueError(
+                f"{caminho.name} não corresponde a tamanho={tamanho}, overlap={overlap}; "
+                "gere novamente os chunks no notebook de chunking com esses parâmetros."
+            )
+        fonte = documento or DOCUMENTO_PDF
+        metadados["documento"] = fonte
+        metadados["pagina"] = pagina
+        metadados["tokens"] = tokens
         chunks.append({
-            "id": f"{fonte_gabarito}:{item['id']}",
+            "id": f"{fonte}:{item['id']}",
             "texto": item["texto"],
             "fonte": fonte,
             "fonte_gabarito": fonte_gabarito,
-            "secao": item.get("secao", ""),
-            "data": DATAS.get(fonte_gabarito),
+            "secao": metadados.get("secao", item.get("secao", "")),
+            "data": DATAS.get(fonte),
             "pagina": pagina,
             "tokens": tokens,
             "metadados": metadados,
@@ -162,15 +409,22 @@ def _carregar_chunks_processados(estrategia, tamanho=180, overlap=30):
     return chunks
 
 
-def construir_chunks(estrategia="paragrafo", tamanho=180, overlap=30, min_chars=0,
+def construir_chunks(estrategia="paragrafo", tamanho=TAMANHO_CHUNK,
+                     overlap=None, min_chars=0,
                      arquivos=("base_bigode_faminto.md",)):
     """Carrega os chunks processados da base principal e divide arquivos auxiliares."""
+    if estrategia not in ("paragrafo", "tamanho"):
+        raise ValueError("estrategia deve ser 'paragrafo' ou 'tamanho'")
+    if overlap is None:
+        overlap = 0 if estrategia == "paragrafo" else OVERLAP_TOKENS
+    if estrategia == "paragrafo" and overlap != 0:
+        raise ValueError("A estratégia por parágrafos não usa overlap; informe overlap=0.")
     todos = []
     for arq in arquivos:
         if arq == "base_bigode_faminto.md" and estrategia == "paragrafo":
             if min_chars != 0:
                 raise ValueError("A base principal usa os chunks processados; min_chars não pode ser alterado aqui.")
-            todos.extend(_carregar_chunks_processados("paragrafo"))
+            todos.extend(_carregar_chunks_processados("paragrafo", tamanho, overlap))
             continue
         if arq == "base_bigode_faminto.md" and estrategia == "tamanho":
             todos.extend(_carregar_chunks_processados("tamanho", tamanho, overlap))
@@ -197,8 +451,16 @@ def resumo_chunks(estrategias):
 
     linhas = {}
     for nome, cs in estrategias.items():
+        if not cs:
+            raise ValueError(f"A estratégia {nome!r} não produziu chunks.")
         tamanhos = [
-            c.get("tokens", c.get("metadados", {}).get("tamanho_tokens", len(c["texto"])))
+            c.get(
+                "tokens",
+                c.get("metadados", {}).get(
+                    "tokens",
+                    c.get("metadados", {}).get("tamanho_tokens", len(c["texto"])),
+                ),
+            )
             for c in cs
         ]
         linhas[nome] = {
@@ -218,7 +480,12 @@ def resumir(chunk, n=90):
 def mostrar_chunks(chunks, n=3):
     for c in chunks[:n]:
         if "pagina" in c:
-            tamanho = c.get("tokens", c.get("metadados", {}).get("tamanho_tokens", "?"))
+            tamanho = c.get(
+                "tokens",
+                c.get("metadados", {}).get(
+                    "tokens", c.get("metadados", {}).get("tamanho_tokens", "?")
+                ),
+            )
             local = f"página={c['pagina']} | tokens={tamanho}"
         else:
             local = f"caracteres {c['inicio']}-{c['fim']}"
@@ -233,14 +500,21 @@ def mostrar_chunks(chunks, n=3):
 _modelo = None
 
 
-def embutir(textos):
-    """Transforma textos em vetores normalizados (cosseno = produto escalar)."""
+def carregar_modelo_embedding():
+    """Carrega uma única instância do modelo usado em todo o pipeline."""
     global _modelo
     if _modelo is None:
         from sentence_transformers import SentenceTransformer
 
         _modelo = SentenceTransformer(MODELO_EMBEDDING)
-    return _modelo.encode(list(textos), normalize_embeddings=True, show_progress_bar=False)
+    return _modelo
+
+
+def embutir(textos):
+    """Transforma textos em vetores normalizados (cosseno = produto escalar)."""
+    return carregar_modelo_embedding().encode(
+        list(textos), normalize_embeddings=True, show_progress_bar=False
+    )
 
 
 def _sem_acentos(t):
@@ -268,6 +542,28 @@ class Indice:
     def __init__(self, chunks):
         from rank_bm25 import BM25Okapi
 
+        if not chunks:
+            raise ValueError("O índice precisa receber ao menos um chunk.")
+        modelo = carregar_modelo_embedding()
+        limite_tokens = modelo.max_seq_length - modelo.tokenizer.num_special_tokens_to_add(pair=False)
+        for chunk in chunks:
+            modelo_declarado = chunk.get("metadados", {}).get("modelo_embedding")
+            if modelo_declarado and modelo_declarado != MODELO_EMBEDDING:
+                raise ValueError(
+                    f"O chunk {chunk['id']} foi gerado com {modelo_declarado}, "
+                    f"mas o índice usa {MODELO_EMBEDDING}."
+                )
+            tokens = _contar_tokens(chunk["texto"], modelo.tokenizer)
+            if tokens > limite_tokens:
+                raise ValueError(
+                    f"O chunk {chunk['id']} tem {tokens} tokens, mas o modelo aceita "
+                    f"no máximo {limite_tokens}; gere chunks menores."
+                )
+            declarados = chunk.get("tokens")
+            if declarados is not None and declarados != tokens:
+                raise ValueError(
+                    f"A contagem de tokens do chunk {chunk['id']} não corresponde ao tokenizer do modelo."
+                )
         self.chunks = chunks
         textos = [c["texto"] for c in chunks]
         self.emb = embutir(textos)
@@ -280,6 +576,8 @@ class Indice:
         return np.array(self.bm25.get_scores(tokenizar(pergunta)))
 
     def _topk(self, scores, k):
+        if not isinstance(k, int) or isinstance(k, bool) or k <= 0:
+            raise ValueError("k precisa ser um inteiro maior que zero.")
         idxs = np.argsort(-scores)[:k]
         return [{"posicao": p + 1, "score": float(scores[i]), **self.chunks[i]} for p, i in enumerate(idxs)]
 
@@ -429,20 +727,38 @@ def chamar_llm(mensagens, temperatura=0):
 
 
 def responder(pergunta, chunks=None, prompt="com_contexto"):
-    """Sem chunks: pergunta direta ao LLM. Com chunks: contexto + prompt (nome em PROMPTS ou texto livre)."""
-    if not chunks:
+    """Com `chunks=None`, pergunta direta; com lista, sempre aplica o prompt de RAG."""
+    if chunks is None:
         sistema = PROMPTS["sem_instrucao"]
         usuario = pergunta
     else:
         sistema = PROMPTS.get(prompt, prompt)
-        usuario = f"Contexto:\n{montar_contexto(chunks)}\n\nPergunta: {pergunta}"
+        contexto = montar_contexto(chunks) if chunks else "(nenhum trecho foi recuperado)"
+        usuario = f"Contexto:\n{contexto}\n\nPergunta: {pergunta}"
     return chamar_llm([{"role": "system", "content": sistema}, {"role": "user", "content": usuario}])
 
 
 # ----------------------------------------------------------------------------
 # Pipeline completo (desafio)
 # ----------------------------------------------------------------------------
-CONFIG_BASE = {"estrategia": "paragrafo", "tamanho": 180, "overlap": 30, "metodo": "hibrida", "k": 3, "prompt": "com_recusa"}
+CONFIG_BASE = {
+    "estrategia": "paragrafo",
+    "tamanho": TAMANHO_CHUNK,
+    "overlap": 0,
+    "metodo": "hibrida",
+    "k": 3,
+    "prompt": "com_recusa",
+}
+
+
+def _configurar_pipeline(config=None):
+    configuracao = config or {}
+    cfg = {**CONFIG_BASE, **configuracao}
+    if "estrategia" in configuracao and "overlap" not in configuracao:
+        cfg["overlap"] = 0 if cfg["estrategia"] == "paragrafo" else OVERLAP_TOKENS
+    if cfg["estrategia"] == "paragrafo" and cfg["overlap"] != 0:
+        raise ValueError("A estratégia por parágrafos não usa overlap; informe overlap=0.")
+    return cfg
 
 
 def acertou(resposta, chaves):
@@ -451,7 +767,7 @@ def acertou(resposta, chaves):
 
 
 def perguntar(pergunta, config=None):
-    cfg = {**CONFIG_BASE, **(config or {})}
+    cfg = _configurar_pipeline(config)
     indice = Indice(construir_chunks(cfg["estrategia"], cfg["tamanho"], cfg["overlap"]))
     rec = getattr(indice, f"buscar_{cfg['metodo']}")(pergunta, k=cfg["k"])
     return responder(pergunta, rec, prompt=cfg["prompt"]), rec
@@ -459,7 +775,7 @@ def perguntar(pergunta, config=None):
 
 def rodar_pipeline(config, nome="", gerar=True):
     """Roda recuperação + avaliação (e, se gerar=True, a geração) com a configuração dada."""
-    cfg = {**CONFIG_BASE, **config}
+    cfg = _configurar_pipeline(config)
     indice = Indice(construir_chunks(cfg["estrategia"], cfg["tamanho"], cfg["overlap"]))
     det = avaliar(indice, cfg["metodo"], k=cfg["k"])
     linha = {"nome": nome}

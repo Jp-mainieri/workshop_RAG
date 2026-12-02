@@ -2,14 +2,14 @@
 
 Repositório para **dar fork e aprender fazendo**. Um único projeto, uma única base de conhecimento (a lanchonete **fictícia** Bigode Faminto), 5 notebooks principais e uma demo do instrutor.
 
-> **Status: rascunho não testado.** O código e os notebooks foram escritos sem poder executá-los. Antes do workshop, rode `python scripts/validar_gabarito.py` e todos os notebooks em um Colab novo (veja o checklist abaixo).
+> **Status:** implementação e artefatos de chunking validados no ambiente virtual do projeto. Os notebooks que chamam um LLM ainda precisam ser executados com as credenciais do provedor configuradas.
 
 ## Como usar
 
 1. Faça **fork** deste repositório.
 2. No seu fork, troque `Jp-mainieri/workshop_RAG` pelo seu `usuario/repositorio` na variável `REPO` (primeira célula de cada notebook) e nos links do Colab abaixo.
 3. Abra no Colab e configure as chaves em **Secrets** (ícone de chave): `LLM_API_KEY`, `LLM_MODEL` e, se precisar, `LLM_BASE_URL`. Qualquer API compatível com OpenAI serve.
-4. Rodando local: `pip install -r requirements.txt`, copie `.env.example` para `.env` e preencha. **Nunca** coloque chaves no repositório.
+4. Rodando local: crie um ambiente virtual com `python3 -m venv .venv`, ative-o (`source .venv/bin/activate` no macOS/Linux) e rode `python -m pip install -r requirements.txt`. Copie `.env.example` para `.env` e preencha. **Nunca** coloque chaves no repositório.
 
 ## Notebooks
 
@@ -24,7 +24,7 @@ Repositório para **dar fork e aprender fazendo**. Um único projeto, uma única
 | `05_demo_web_firecrawl` | 05: **demonstração do instrutor** (não precisa para os participantes) | só instrutor |
 | `06_agentes_em_equipe` | Agentes: comunicação entre pesquisador e revisor | [Colab](https://colab.research.google.com/github/Jp-mainieri/workshop_RAG/blob/main/notebooks/06_agentes_em_equipe.ipynb) |
 
-Os notebooks de chunking salvam os JSONs em `data/processed/`, usados pelo pipeline RAG nos demais notebooks. Eles também demonstram como persistir embeddings no Chroma; a recuperação e avaliação do workshop usam o índice híbrido definido em `src/rag.py`. Se alterar tamanho ou overlap, execute novamente o notebook correspondente e informe os mesmos valores no experimento.
+Os notebooks de chunking usam as funções de extração, limpeza e divisão de `src/rag.py`; ambos usam o tokenizer e o modelo multilíngue da busca. Eles salvam os JSONs canônicos em `data/processed/`, consumidos pelos demais notebooks. O Chroma é uma demonstração de persistência com vetores normalizados e distância cosseno; a recuperação e avaliação do workshop constroem seus índices em memória. O limite padrão é 120 tokens (o modelo aceita 128, incluindo tokens especiais); chunking por parágrafos não usa overlap, e o chunking por tamanho usa 30 tokens. Se alterar os parâmetros, execute novamente o notebook correspondente e informe os mesmos valores no experimento.
 
 ## Estrutura
 
@@ -39,7 +39,7 @@ As funções ficam em `src/rag.py` para os notebooks serem curtos; leia o arquiv
 
 ## Checklist do instrutor (antes de terça)
 
-- [ ] `python scripts/validar_gabarito.py` passa (deve imprimir `ok` para as 10 perguntas).
+- [ ] `python scripts/validar_gabarito.py` passa (deve confirmar as 10 perguntas cobertas pelas duas estratégias).
 - [ ] Rodar os dois notebooks de chunking e confirmar os arquivos em `data/processed/` e `data/chromadb/`.
 - [ ] Rodar os 5 notebooks principais, do início ao fim, em um **Colab novo** (sem nada instalado) e anotar o tempo de cada um.
 - [ ] Decidir como os participantes terão LLM: chave própria, chave compartilhada **com limite de gasto**, ou modelo local. Não publique chave em lugar nenhum.
