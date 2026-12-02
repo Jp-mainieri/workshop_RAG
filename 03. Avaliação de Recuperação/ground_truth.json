@@ -1,0 +1,237 @@
+{
+    "colecao": "paragrafos",
+    "escala_relevancia": {
+        "1": "Pouco relevante: apresenta informação relacionada, mas não responde diretamente.",
+        "2": "Relevante: contém informações úteis para responder parcialmente à pergunta.",
+        "3": "Muito relevante: responde diretamente à pergunta ou traz a informação principal."
+    },
+    "perguntas": [
+        {
+            "id": "Q001",
+            "pergunta": "Quais são os ingredientes do lanche X-Ratão?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0008": 3,
+                "par_0029": 3,
+                "par_0021": 1
+            },
+            "justificativas": {
+                "par_0008": "Descrição completa do X-Ratão no cardápio com todos os ingredientes.",
+                "par_0029": "FAQ sobre o lanche mais famoso repetindo a lista completa de ingredientes do X-Ratão.",
+                "par_0021": "Lista geral de ingredientes da cozinha, sem especificar o X-Ratão."
+            }
+        },
+        {
+            "id": "Q002",
+            "pergunta": "Quais opções sem carne a lanchonete oferece?",
+            "tipo": "ampla",
+            "relevantes": {
+                "par_0012": 3,
+                "par_0015": 3,
+                "par_0030": 3,
+                "par_0017": 2,
+                "par_0016": 1,
+                "par_0013": 1,
+                "par_0004": 1
+            },
+            "justificativas": {
+                "par_0012": "Seção vegetariana apresentando X-Grilo e Portobelo Descolado.",
+                "par_0015": "Apresenta o Queijo em Crise informando explicitamente que não leva carne.",
+                "par_0030": "FAQ listando as três opções sem carne (X-Grilo, Portobelo Descolado e Queijo em Crise).",
+                "par_0017": "Apresenta a Salada da Consciência como acompanhamento sem carne.",
+                "par_0016": "Apresenta batata frita e anéis de cebola (acompanhamentos sem carne).",
+                "par_0013": "Alerta da seção vegetariana sobre chapa compartilhada e contato cruzado.",
+                "par_0004": "Menciona na história que a mudança de 2022 permitiu incluir opções vegetarianas."
+            }
+        },
+        {
+            "id": "Q003",
+            "pergunta": "Em quais dias e horários a Bigode Faminto funciona?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0002": 3,
+                "par_0025": 3,
+                "par_0028": 3
+            },
+            "justificativas": {
+                "par_0002": "Informa funcionamento de terça a domingo (18h às 23h) e fechamento às segundas.",
+                "par_0025": "Seção 4.1 com dias, horários e observação sobre feriados.",
+                "par_0028": "FAQ respondendo diretamente sobre funcionamento às segundas e horários."
+            }
+        },
+        {
+            "id": "Q004",
+            "pergunta": "Para quais bairros há entrega e qual é o valor da taxa?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0026": 3,
+                "par_0031": 2,
+                "par_0002": 2,
+                "par_0006": 1
+            },
+            "justificativas": {
+                "par_0026": "Seção 4.2 listando todas as regiões atendidas e respectivas taxas (R$ 5, R$ 7 e R$ 8).",
+                "par_0031": "FAQ informando entrega e taxa apenas para o Parque do Pão (R$ 8,00).",
+                "par_0002": "Informa os locais de entrega sem mencionar os valores das taxas.",
+                "par_0006": "Menciona apenas o prazo estimado de entrega por bairro, sem bairros ou taxas."
+            }
+        },
+        {
+            "id": "Q005",
+            "pergunta": "Quais cuidados existem para clientes com alergias ou intolerância a glúten e lactose?",
+            "tipo": "ampla",
+            "relevantes": {
+                "par_0022": 3,
+                "par_0023": 3,
+                "par_0013": 2,
+                "par_0030": 2,
+                "par_0006": 1,
+                "par_0034": 1
+            },
+            "justificativas": {
+                "par_0022": "Detalha produtos que contêm glúten, lactose e ovo.",
+                "par_0023": "Explica ausência de cozinha exclusiva sem glúten/lactose, consulta à ficha e contato cruzado.",
+                "par_0013": "Informa uso da mesma chapa e falta de garantia contra contato cruzado.",
+                "par_0030": "FAQ sobre equipamentos compartilhados e orientação antes do pedido.",
+                "par_0006": "Afirma que alergias e restrições alimentares são tratadas com seriedade.",
+                "par_0034": "Regra de clareza ao responder sobre alergias e segurança alimentar."
+            }
+        },
+        {
+            "id": "Q006",
+            "pergunta": "Quais formas de pagamento são aceitas e a lanchonete vende fiado?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0027": 3,
+                "par_0010": 1,
+                "par_0031": 1
+            },
+            "justificativas": {
+                "par_0027": "Seção 4.3 detalhando dinheiro (troco), débito, crédito, Pix e proibição de fiado.",
+                "par_0010": "Menciona na descrição do X-Calote que o pagamento é feito normalmente.",
+                "par_0031": "FAQ do X-Calote reforçando que todos os pedidos devem ser pagos normalmente."
+            }
+        },
+        {
+            "id": "Q007",
+            "pergunta": "Quem fundou a lanchonete, em que ano e qual é o endereço atual?",
+            "tipo": "multi_chunk",
+            "relevantes": {
+                "par_0003": 3,
+                "par_0004": 3,
+                "par_0025": 2
+            },
+            "justificativas": {
+                "par_0003": "Informa os fundadores (Geraldo e Célia Nunes) e o ano de fundação (2019).",
+                "par_0004": "Informa a mudança em 2022 para o endereço atual na Rua das Batatas, 125.",
+                "par_0025": "Traz o endereço completo (Rua das Batatas, 125, Centro, Vila do Picles), sem os fundadores."
+            }
+        },
+        {
+            "id": "Q008",
+            "pergunta": "Qual é o lanche mais apimentado do cardápio e é possível pedir o molho separado?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0011": 3,
+                "par_0032": 3
+            },
+            "justificativas": {
+                "par_0011": "Descrição do X-Furacão no cardápio indicando que o molho picante pode ser servido à parte.",
+                "par_0032": "FAQ respondendo diretamente qual é o lanche mais apimentado e que o molho vai à parte."
+            }
+        },
+        {
+            "id": "Q009",
+            "pergunta": "Posso pedir para retirar ingredientes como cebola ou picles do meu lanche?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0007": 3,
+                "par_0024": 3
+            },
+            "justificativas": {
+                "par_0007": "Informa que os lanches podem ser solicitados sem cebola ou sem picles no pedido.",
+                "par_0024": "Detalha a retirada de cebola, picles, tomate ou molhos e limites de substituição."
+            }
+        },
+        {
+            "id": "Q010",
+            "pergunta": "Quais sobremesas existem no cardápio e quais contêm leite?",
+            "tipo": "ampla",
+            "relevantes": {
+                "par_0019": 3,
+                "par_0020": 3,
+                "par_0022": 2,
+                "par_0007": 1
+            },
+            "justificativas": {
+                "par_0019": "Apresenta Brownie do Arrependimento (com leite) e Milk-shake Bigodudo (com leite/lactose).",
+                "par_0020": "Apresenta o Pudim Sem Julgamento (pudim de leite condensado, contém leite).",
+                "par_0022": "Informa em geral que sobremesas à base de leite e milk-shakes contêm lactose.",
+                "par_0007": "Apenas cita sobremesas como uma das divisões do cardápio."
+            }
+        },
+        {
+            "id": "Q011",
+            "pergunta": "O X-Tudo vem com batata palha?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0009": 3,
+                "par_0029": 3
+            },
+            "justificativas": {
+                "par_0009": "Descrição do X-Tudo afirma explicitamente que não contém batata palha.",
+                "par_0029": "FAQ respondendo diretamente que o X-Tudo não acompanha batata palha."
+            }
+        },
+        {
+            "id": "Q012",
+            "pergunta": "Quais acompanhamentos estão disponíveis para pedir?",
+            "tipo": "ampla",
+            "relevantes": {
+                "par_0016": 3,
+                "par_0017": 3,
+                "par_0007": 1
+            },
+            "justificativas": {
+                "par_0016": "Apresenta Batata Desconfiada e Anéis de Respeito na seção 2.4.",
+                "par_0017": "Apresenta Fritas do Desespero e Salada da Consciência na seção 2.4.",
+                "par_0007": "Apenas cita acompanhamentos como categoria do cardápio."
+            }
+        },
+        {
+            "id": "Q013",
+            "pergunta": "A lanchonete tem drive-thru ou quantos lugares há para comer no local?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0002": 3,
+                "par_0006": 1
+            },
+            "justificativas": {
+                "par_0002": "Informa oito mesas, balcão com seis lugares, área externa e ausência de drive-thru.",
+                "par_0006": "Menciona atendimento no balcão, sem informar quantidade de lugares ou drive-thru."
+            }
+        },
+        {
+            "id": "Q014",
+            "pergunta": "O que o sistema de atendimento deve fazer quando uma informação não estiver na base?",
+            "tipo": "especifica",
+            "relevantes": {
+                "par_0033": 3,
+                "par_0034": 1
+            },
+            "justificativas": {
+                "par_0033": "Define que deve informar que não encontrou o dado, orientar contato com a equipe e não inventar.",
+                "par_0034": "Traz diretrizes gerais de postura e clareza do atendimento."
+            }
+        },
+        {
+            "id": "Q015",
+            "pergunta": "A lanchonete possui estacionamento próprio ou aceita reservas de mesa?",
+            "tipo": "sem_correspondencia",
+            "relevantes": {},
+            "justificativas": {
+                "sem_correspondencia": "Nenhum chunk da base menciona estacionamento ou reservas de mesa."
+            }
+        }
+    ]
+}

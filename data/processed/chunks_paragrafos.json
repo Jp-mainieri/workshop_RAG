@@ -1,519 +1,342 @@
 [
-  {
-    "id": "par_0001",
-    "texto": "Lanchonete Bigode Faminto\n\nManual institucional, cardápio e informações de atendimento",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 18,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0
+    {
+        "id": "par_0001",
+        "texto": "1. Sobre a lanchonete\n\nA Bigode Faminto é uma lanchonete fictícia localizada na cidade de Vila do Picles. Seu lema é “mata a fome, não a conversa”. O estabelecimento ficou conhecido por servir hambúrgueres generosos, combinações pouco convencionais e nomes que fazem o cliente rir antes mesmo de pedir.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 109
+        }
+    },
+    {
+        "id": "par_0002",
+        "texto": "1. Sobre a lanchonete\n\nA lanchonete funciona de terça-feira a domingo, das 18h às 23h. Às segundas-feiras permanece fechada para limpeza, organização do estoque e uma reunião semanal em que a equipe discute assuntos importantes, como a quantidade ideal de molho em um lanche.\n\nO salão possui oito mesas, um balcão com seis lugares e uma pequena área externa coberta. O atendimento é feito no balcão ou por entrega dentro de Vila do Picles e dos bairros Jardim da Mostarda e Parque do Pão. A lanchonete não possui drive-thru.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 179
+        }
+    },
+    {
+        "id": "par_0003",
+        "texto": "1. Sobre a lanchonete > 1.1 Origem e história\n\nA Bigode Faminto foi fundada em 2019 por Geraldo “Bigode” Nunes e sua irmã Célia Nunes. A ideia surgiu depois de Geraldo preparar um hambúrguer tão alto que precisou usar dois pratos para transportá-lo até a mesa. Célia sugeriu transformar a experiência em negócio e batizou o primeiro lanche de X-Ratão, porque, segundo ela, “só um rato muito ambicioso conseguiria comer aquilo inteiro”.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 150
+        }
+    },
+    {
+        "id": "par_0004",
+        "texto": "1. Sobre a lanchonete > 1.1 Origem e história\n\nNo início, a lanchonete funcionava em uma garagem adaptada, com quatro mesas e um cardápio escrito à mão. O X-Ratão e o X-Tudo logo atraíram moradores da região. Em 2022, o negócio mudou para o endereço atual, na Rua das Batatas, 125. A mudança permitiu ampliar a cozinha e incluir opções vegetarianas.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 127
+        }
+    },
+    {
+        "id": "par_0005",
+        "texto": "1. Sobre a lanchonete > 1.1 Origem e história\n\nO nome Bigode Faminto é uma homenagem ao apelido de Geraldo. Apesar do nome, não existe exigência de bigode para trabalhar ou comer no local. A lanchonete também não oferece descontos por tamanho de bigode, embora essa pergunta apareça com frequência.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 106
+        }
+    },
+    {
+        "id": "par_0006",
+        "texto": "1. Sobre a lanchonete > 1.2 Valores e jeito de atender\n\nA equipe valoriza porções bem servidas, informação clara sobre ingredientes e atendimento descontraído. As brincadeiras fazem parte da identidade da casa, mas alergias, restrições alimentares e dúvidas sobre ingredientes são tratadas com seriedade.\n\nOs pedidos podem ser feitos no balcão ou por telefone. O tempo estimado de preparo é de 15 a 25 minutos, podendo aumentar em horários de movimento. Entregas normalmente levam de 30 a 50 minutos, dependendo do bairro.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 172
+        }
+    },
+    {
+        "id": "par_0007",
+        "texto": "2. Cardápio\n\nO cardápio é dividido em hambúrgueres, sanduíches especiais, acompanhamentos, bebidas e sobremesas. Os preços deste documento são fictícios e servem apenas para exercícios. Os lanches podem ser solicitados sem cebola ou sem picles, desde que o cliente informe a alteração no momento do pedido.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 1,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 104
+        }
+    },
+    {
+        "id": "par_0008",
+        "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Ratão — R$ 32,00. O lanche mais famoso da casa. Leva dois hambúrgueres bovinos de 120 g cada, queijo prato, bacon crocante, alface, tomate, cebola roxa e molho Bigode, servido em pão brioche. É alto, farto e exige as duas mãos. A equipe recomenda não marcar uma reunião importante logo depois.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 126
+        }
+    },
+    {
+        "id": "par_0009",
+        "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Tudo — R$ 36,00. Feito para quem olha o cardápio e responde “sim” para quase tudo. Contém um hambúrguer bovino de 150 g, presunto, queijo muçarela, ovo, bacon, milho, ervilha, alface, tomate, cebola, maionese da casa e pão com gergelim. Não contém batata palha.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 113
+        }
+    },
+    {
+        "id": "par_0010",
+        "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Calote — R$ 29,00. O nome é uma piada; o pagamento é feito normalmente. Leva hambúrguer bovino de 120 g, queijo cheddar, cebola caramelizada e molho barbecue no pão australiano. É uma opção de sabor adocicado e defumado.\n\nX-Soneca — R$ 30,00. Um hambúrguer bovino de 150 g, queijo prato, cogumelos salteados, cebola crispy e maionese de alho no pão brioche. O nome vem da combinação confortável, não de qualquer ingrediente que provoque sono.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 177
+        }
+    },
+    {
+        "id": "par_0011",
+        "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Furacão — R$ 34,00. Para quem gosta de pimenta. Leva hambúrguer bovino de 150 g, queijo pepper jack, jalapeño, alface, tomate e molho de pimenta da casa. O molho é picante e pode ser servido à parte. Não é recomendado para quem evita alimentos apimentados.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 108
+        }
+    },
+    {
+        "id": "par_0012",
+        "texto": "2. Cardápio > 2.2 Opções vegetarianas\n\nX-Grilo — R$ 28,00. Hambúrguer de grão-de-bico com cenoura, aveia e temperos, queijo muçarela, alface, tomate e molho de iogurte com ervas no pão brioche. A receita contém leite e glúten.\n\nPortobelo Descolado — R$ 31,00. Cogumelo portobello grelhado, queijo coalho, rúcula, tomate seco e molho de mostarda e mel no pão ciabatta. Contém leite, glúten e mel. Apesar de vegetariano, não é vegano.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 164
+        }
+    },
+    {
+        "id": "par_0013",
+        "texto": "2. Cardápio > 2.2 Opções vegetarianas\n\nA cozinha utiliza a mesma chapa para diferentes preparações. Por isso, a lanchonete não garante ausência de contato cruzado entre ingredientes de origem animal e vegetal.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 70
+        }
+    },
+    {
+        "id": "par_0014",
+        "texto": "2. Cardápio > 2.3 Sanduíches especiais\n\nFrango Sem Drama — R$ 27,00. Filé de frango grelhado, queijo muçarela, alface, tomate e maionese de limão no pão de leite. É uma opção mais leve em comparação aos hambúrgueres duplos.\n\nPernil do Bigode — R$ 30,00. Pernil suíno desfiado, queijo provolone, vinagrete e molho de alho no pão francês. O preparo do pernil é lento e feito diariamente, enquanto houver estoque.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 156
+        }
+    },
+    {
+        "id": "par_0015",
+        "texto": "2. Cardápio > 2.3 Sanduíches especiais\n\nQueijo em Crise — R$ 25,00. Sanduíche de três queijos: muçarela, prato e provolone, com tomate e orégano no pão ciabatta. Não leva carne. É indicado para quem acredita que queijo resolve boa parte dos problemas.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 92
+        }
+    },
+    {
+        "id": "par_0016",
+        "texto": "2. Cardápio > 2.4 Acompanhamentos\n\nBatata Desconfiada — R$ 14,00. Porção de 250 g de batatas fritas com páprica e sal. O nome não significa que as batatas estejam desconfiadas; significa apenas que são servidas com molho à parte.\n\nAnéis de Respeito — R$ 16,00. Porção com oito anéis de cebola empanados, acompanhados de molho barbecue. Contém glúten.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 127
+        }
+    },
+    {
+        "id": "par_0017",
+        "texto": "2. Cardápio > 2.4 Acompanhamentos\n\nFritas do Desespero — R$ 19,00. Batatas fritas com cheddar cremoso e bacon em cubos. A porção é compartilhável, mas a decisão de compartilhar é responsabilidade do cliente.\n\nSalada da Consciência — R$ 18,00. Alface, rúcula, tomate, cenoura ralada e molho de limão. É a opção mais leve dos acompanhamentos.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 132
+        }
+    },
+    {
+        "id": "par_0018",
+        "texto": "2. Cardápio > 2.5 Bebidas e sobremesas\n\nRefrigerante lata — R$ 6,00. Sabores cola, guaraná, laranja e limão, conforme disponibilidade.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 2,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 55
+        }
+    },
+    {
+        "id": "par_0019",
+        "texto": "2. Cardápio > 2.5 Bebidas e sobremesas\n\nSuco natural — R$ 9,00. Sabores laranja ou limão. A disponibilidade pode variar de acordo com a fruta.\n\nMilk-shake Bigodudo — R$ 16,00. Milk-shake de baunilha, chocolate ou morango, preparado com leite e sorvete. A versão padrão contém lactose.\n\nBrownie do Arrependimento — R$ 12,00. Brownie de chocolate servido morno. O nome é uma referência à vontade de pedir outro pedaço. Contém leite, ovos e glúten.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 167
+        }
+    },
+    {
+        "id": "par_0020",
+        "texto": "2. Cardápio > 2.5 Bebidas e sobremesas\n\nPudim Sem Julgamento — R$ 10,00. Pudim de leite condensado com calda de caramelo. Contém leite e ovos.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 55
+        }
+    },
+    {
+        "id": "par_0021",
+        "texto": "3. Ingredientes, alergênicos e personalizações\n\nOs principais ingredientes utilizados pela cozinha são carne bovina, frango, pernil suíno, grão-de-bico, cogumelos, queijos, ovos, vegetais, pães, molhos e temperos. A composição específica de cada produto está descrita na seção do cardápio.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 108
+        }
+    },
+    {
+        "id": "par_0022",
+        "texto": "3. Ingredientes, alergênicos e personalizações\n\nProdutos que contêm pão tradicional, pão brioche, pão australiano, pão de leite ou ciabatta normalmente contêm glúten. Queijos, maionese, milk-shake e sobremesas à base de leite podem conter lactose ou derivados de leite. Preparações com ovo incluem o X-Tudo, algumas maioneses e sobremesas.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 119
+        }
+    },
+    {
+        "id": "par_0023",
+        "texto": "3. Ingredientes, alergênicos e personalizações\n\nA lanchonete não possui uma cozinha exclusiva para alimentos sem glúten, sem lactose ou livres de outros alergênicos. Clientes com alergias devem conversar com a equipe antes de realizar o pedido. A equipe pode consultar a ficha de ingredientes, mas não pode garantir ausência de contato cruzado.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 116
+        }
+    },
+    {
+        "id": "par_0024",
+        "texto": "3. Ingredientes, alergênicos e personalizações\n\nÉ possível retirar cebola, picles, tomate ou molhos de alguns lanches. Não é possível transformar qualquer lanche em uma receita completamente diferente sem consultar a cozinha. Substituições podem alterar o preço.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 89
+        }
+    },
+    {
+        "id": "par_0025",
+        "texto": "4. Funcionamento, pedidos e entrega > 4.1 Horários e endereço\n\nEndereço: Rua das Batatas, 125, Centro, Vila do Picles. Horário: terça-feira a domingo, das 18h às 23h. A lanchonete fecha às segundas-feiras. Em feriados, o funcionamento pode ser anunciado separadamente.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 99
+        }
+    },
+    {
+        "id": "par_0026",
+        "texto": "4. Funcionamento, pedidos e entrega > 4.2 Entrega\n\nA entrega atende Centro, Jardim da Mostarda e Parque do Pão. O valor da taxa é R$ 5,00 para o Centro, R$ 7,00 para Jardim da Mostarda e R$ 8,00 para Parque do Pão. Pedidos fora dessas regiões devem ser consultados diretamente com a equipe.\n\nO tempo estimado de entrega é de 30 a 50 minutos. Em dias de chuva ou grande movimento, o prazo pode ser maior. O cliente recebe uma estimativa no momento da confirmação.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 165
+        }
+    },
+    {
+        "id": "par_0027",
+        "texto": "4. Funcionamento, pedidos e entrega > 4.3 Pagamento\n\nSão aceitos dinheiro, cartões de débito e crédito e Pix. O pagamento em dinheiro pode exigir troco; o cliente deve informar a necessidade ao fazer o pedido. A lanchonete não trabalha com fiado, nem mesmo para clientes conhecidos do Bigode.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 107
+        }
+    },
+    {
+        "id": "par_0028",
+        "texto": "5. Perguntas frequentes\n\nA lanchonete abre às segundas-feiras?\nNão. A Bigode Faminto fecha às segundas-feiras e funciona de terça-feira a domingo, das 18h às 23h.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 3,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 57
+        }
+    },
+    {
+        "id": "par_0029",
+        "texto": "5. Perguntas frequentes\n\nQual é o lanche mais famoso?\nO X-Ratão é o lanche mais famoso. Ele contém dois hambúrgueres bovinos de 120 g, queijo prato, bacon, alface, tomate, cebola roxa e molho Bigode.\n\nO X-Tudo acompanha batata palha?\nNão. O X-Tudo leva hambúrguer bovino, presunto, muçarela, ovo, bacon, milho, ervilha, alface, tomate, cebola e maionese da casa. Não contém batata palha.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 4,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 147
+        }
+    },
+    {
+        "id": "par_0030",
+        "texto": "5. Perguntas frequentes\n\nExiste opção vegetariana?\nSim. As opções são X-Grilo, feito com hambúrguer de grão-de-bico, e Portobelo Descolado, feito com cogumelo portobello. O Queijo em Crise também não leva carne.\n\nA lanchonete garante que um prato não terá contato com carne?\nNão. A cozinha utiliza equipamentos compartilhados e não garante ausência de contato cruzado. Clientes com restrições devem consultar a equipe antes de pedir.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 4,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 154
+        }
+    },
+    {
+        "id": "par_0031",
+        "texto": "5. Perguntas frequentes\n\nÉ possível pedir entrega no Parque do Pão?\nSim. A taxa de entrega para o Parque do Pão é R$ 8,00. O prazo estimado é de 30 a 50 minutos, podendo aumentar conforme o movimento.\n\nO X-Calote é de graça?\nNão. O X-Calote custa R$ 29,00. O nome é apenas uma brincadeira e todos os pedidos devem ser pagos normalmente.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 4,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 129
+        }
+    },
+    {
+        "id": "par_0032",
+        "texto": "5. Perguntas frequentes\n\nQual é o lanche mais apimentado?\nO X-Furacão é a opção mais apimentada do cardápio. Ele leva queijo pepper jack, jalapeño e molho de pimenta da casa. O molho pode ser servido à parte.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 4,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 76
+        }
+    },
+    {
+        "id": "par_0033",
+        "texto": "6. Regras e informações importantes\n\nOs preços apresentados neste documento são valores fictícios para fins de teste. Em uma operação real, preços, ingredientes, disponibilidade e horários poderiam mudar. Para este exercício, considere as informações deste documento como a referência oficial da Bigode Faminto.\n\nQuando a base não trouxer uma informação, o sistema de atendimento deve informar que não encontrou esse dado e orientar o cliente a consultar a equipe. Não deve inventar ingredientes, preços, promoções, horários ou políticas.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 4,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 170
+        }
+    },
+    {
+        "id": "par_0034",
+        "texto": "6. Regras e informações importantes\n\nA linguagem da marca é descontraída, mas as respostas sobre alergias, segurança alimentar, pagamentos e funcionamento devem ser claras e objetivas. A piada pode acompanhar a informação, mas nunca substituí-la.",
+        "metadados": {
+            "documento": "Base de Conhecimento - Bigode Faminto.pdf",
+            "pagina": 4,
+            "metodo": "paragrafos",
+            "tamanho_tokens": 87
+        }
     }
-  },
-  {
-    "id": "par_0002",
-    "texto": "1. Sobre a lanchonete\n\nA Bigode Faminto é uma lanchonete fictícia localizada na cidade de Vila do Picles. Seu lema é “mata a fome, não a conversa”. O estabelecimento ficou conhecido por servir hambúrgueres generosos, combinações pouco convencionais e nomes que fazem o cliente rir antes mesmo de pedir.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 76,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete"
-    }
-  },
-  {
-    "id": "par_0003",
-    "texto": "1. Sobre a lanchonete\n\nA lanchonete funciona de terça-feira a domingo, das 18h às 23h. Às segundas-feiras permanece fechada para limpeza, organização do estoque e uma reunião semanal em que a equipe discute assuntos importantes, como a quantidade ideal de molho em um lanche.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 68,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete"
-    }
-  },
-  {
-    "id": "par_0004",
-    "texto": "1. Sobre a lanchonete\n\nO salão possui oito mesas, um balcão com seis lugares e uma pequena área externa coberta. O atendimento é feito no balcão ou por entrega dentro de Vila do Picles e dos bairros Jardim da Mostarda e Parque do Pão. A lanchonete não possui drive-thru.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 70,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete"
-    }
-  },
-  {
-    "id": "par_0005",
-    "texto": "1. Sobre a lanchonete > 1.1 Origem e história\n\nA Bigode Faminto foi fundada em 2019 por Geraldo “Bigode” Nunes e sua irmã Célia Nunes. A ideia surgiu depois de Geraldo preparar um hambúrguer tão alto que precisou usar dois pratos para transportá-lo até a mesa. Célia sugeriu transformar a experiência em negócio e batizou o primeiro lanche de X-Ratão, porque, segundo ela, “só um rato muito ambicioso conseguiria comer aquilo inteiro”.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 116,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete > 1.1 Origem e história"
-    }
-  },
-  {
-    "id": "par_0006",
-    "texto": "1. Sobre a lanchonete > 1.1 Origem e história\n\nNo início, a lanchonete funcionava em uma garagem adaptada, com quatro mesas e um cardápio escrito à mão. O X-Ratão e o X-Tudo logo atraíram moradores da região. Em 2022, o negócio mudou para o endereço atual, na Rua das Batatas, 125. A mudança permitiu ampliar a cozinha e incluir opções vegetarianas.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 94,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete > 1.1 Origem e história"
-    }
-  },
-  {
-    "id": "par_0007",
-    "texto": "1. Sobre a lanchonete > 1.1 Origem e história\n\nO nome Bigode Faminto é uma homenagem ao apelido de Geraldo. Apesar do nome, não existe exigência de bigode para trabalhar ou comer no local. A lanchonete também não oferece descontos por tamanho de bigode, embora essa pergunta apareça com frequência.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 73,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete > 1.1 Origem e história"
-    }
-  },
-  {
-    "id": "par_0008",
-    "texto": "1. Sobre a lanchonete > 1.2 Valores e jeito de atender\n\nA equipe valoriza porções bem servidas, informação clara sobre ingredientes e atendimento descontraído. As brincadeiras fazem parte da identidade da casa, mas alergias, restrições alimentares e dúvidas sobre ingredientes são tratadas com seriedade.\n\nOs pedidos podem ser feitos no balcão ou por telefone. O tempo estimado de preparo é de 15 a 25 minutos, podendo aumentar em horários de movimento. Entregas normalmente levam de 30 a 50 minutos, dependendo do bairro.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 113,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "1. Sobre a lanchonete > 1.2 Valores e jeito de atender"
-    }
-  },
-  {
-    "id": "par_0009",
-    "texto": "2. Cardápio\n\nO cardápio é dividido em hambúrgueres, sanduíches especiais, acompanhamentos, bebidas e sobremesas. Os preços deste documento são fictícios e servem apenas para exercícios. Os lanches podem ser solicitados sem cebola ou sem picles, desde que o cliente informe a alteração no momento do pedido.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 1,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 78,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio"
-    }
-  },
-  {
-    "id": "par_0010",
-    "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Ratão — R$ 32,00. O lanche mais famoso da casa. Leva dois hambúrgueres bovinos de 120 g cada, queijo prato, bacon crocante, alface, tomate, cebola roxa e molho Bigode, servido em pão brioche. É alto, farto e exige as duas mãos. A equipe recomenda não marcar uma reunião importante logo depois.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 103,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.1 Hambúrgueres da casa"
-    }
-  },
-  {
-    "id": "par_0011",
-    "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Tudo — R$ 36,00. Feito para quem olha o cardápio e responde “sim” para quase tudo. Contém um hambúrguer bovino de 150 g, presunto, queijo muçarela, ovo, bacon, milho, ervilha, alface, tomate, cebola, maionese da casa e pão com gergelim. Não contém batata palha.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 102,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.1 Hambúrgueres da casa"
-    }
-  },
-  {
-    "id": "par_0012",
-    "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Calote — R$ 29,00. O nome é uma piada; o pagamento é feito normalmente. Leva hambúrguer bovino de 120 g, queijo cheddar, cebola caramelizada e molho barbecue no pão australiano. É uma opção de sabor adocicado e defumado.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 80,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.1 Hambúrgueres da casa"
-    }
-  },
-  {
-    "id": "par_0013",
-    "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Soneca — R$ 30,00. Um hambúrguer bovino de 150 g, queijo prato, cogumelos salteados, cebola crispy e maionese de alho no pão brioche. O nome vem da combinação confortável, não de qualquer ingrediente que provoque sono.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 80,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.1 Hambúrgueres da casa"
-    }
-  },
-  {
-    "id": "par_0014",
-    "texto": "2. Cardápio > 2.1 Hambúrgueres da casa\n\nX-Furacão — R$ 34,00. Para quem gosta de pimenta. Leva hambúrguer bovino de 150 g, queijo pepper jack, jalapeño, alface, tomate e molho de pimenta da casa. O molho é picante e pode ser servido à parte. Não é recomendado para quem evita alimentos apimentados.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 90,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.1 Hambúrgueres da casa"
-    }
-  },
-  {
-    "id": "par_0015",
-    "texto": "2. Cardápio > 2.2 Opções vegetarianas\n\nX-Grilo — R$ 28,00. Hambúrguer de grão-de-bico com cenoura, aveia e temperos, queijo muçarela, alface, tomate e molho de iogurte com ervas no pão brioche. A receita contém leite e glúten.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 80,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.2 Opções vegetarianas"
-    }
-  },
-  {
-    "id": "par_0016",
-    "texto": "2. Cardápio > 2.2 Opções vegetarianas\n\nPortobelo Descolado — R$ 31,00. Cogumelo portobello grelhado, queijo coalho, rúcula, tomate seco e molho de mostarda e mel no pão ciabatta. Contém leite, glúten e mel. Apesar de vegetariano, não é vegano.\n\nA cozinha utiliza a mesma chapa para diferentes preparações. Por isso, a lanchonete não garante ausência de contato cruzado entre ingredientes de origem animal e vegetal.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 111,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.2 Opções vegetarianas"
-    }
-  },
-  {
-    "id": "par_0017",
-    "texto": "2. Cardápio > 2.3 Sanduíches especiais\n\nFrango Sem Drama — R$ 27,00. Filé de frango grelhado, queijo muçarela, alface, tomate e maionese de limão no pão de leite. É uma opção mais leve em comparação aos hambúrgueres duplos.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 69,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.3 Sanduíches especiais"
-    }
-  },
-  {
-    "id": "par_0018",
-    "texto": "2. Cardápio > 2.3 Sanduíches especiais\n\nPernil do Bigode — R$ 30,00. Pernil suíno desfiado, queijo provolone, vinagrete e molho de alho no pão francês. O preparo do pernil é lento e feito diariamente, enquanto houver estoque.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 69,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.3 Sanduíches especiais"
-    }
-  },
-  {
-    "id": "par_0019",
-    "texto": "2. Cardápio > 2.3 Sanduíches especiais\n\nQueijo em Crise — R$ 25,00. Sanduíche de três queijos: muçarela, prato e provolone, com tomate e orégano no pão ciabatta. Não leva carne. É indicado para quem acredita que queijo resolve boa parte dos problemas.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 71,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.3 Sanduíches especiais"
-    }
-  },
-  {
-    "id": "par_0020",
-    "texto": "2. Cardápio > 2.4 Acompanhamentos\n\nBatata Desconfiada — R$ 14,00. Porção de 250 g de batatas fritas com páprica e sal. O nome não significa que as batatas estejam desconfiadas; significa apenas que são servidas com molho à parte.\n\nAnéis de Respeito — R$ 16,00. Porção com oito anéis de cebola empanados, acompanhados de molho barbecue. Contém glúten.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 103,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.4 Acompanhamentos"
-    }
-  },
-  {
-    "id": "par_0021",
-    "texto": "2. Cardápio > 2.4 Acompanhamentos\n\nFritas do Desespero — R$ 19,00. Batatas fritas com cheddar cremoso e bacon em cubos. A porção é compartilhável, mas a decisão de compartilhar é responsabilidade do cliente.\n\nSalada da Consciência — R$ 18,00. Alface, rúcula, tomate, cenoura ralada e molho de limão. É a opção mais leve dos acompanhamentos.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 97,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.4 Acompanhamentos"
-    }
-  },
-  {
-    "id": "par_0022",
-    "texto": "2. Cardápio > 2.5 Bebidas e sobremesas\n\nRefrigerante lata — R$ 6,00. Sabores cola, guaraná, laranja e limão, conforme disponibilidade.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 2,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 41,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.5 Bebidas e sobremesas"
-    }
-  },
-  {
-    "id": "par_0023",
-    "texto": "2. Cardápio > 2.5 Bebidas e sobremesas\n\nSuco natural — R$ 9,00. Sabores laranja ou limão. A disponibilidade pode variar de acordo com a fruta.\n\nMilk-shake Bigodudo — R$ 16,00. Milk-shake de baunilha, chocolate ou morango, preparado com leite e sorvete. A versão padrão contém lactose.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 85,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.5 Bebidas e sobremesas"
-    }
-  },
-  {
-    "id": "par_0024",
-    "texto": "2. Cardápio > 2.5 Bebidas e sobremesas\n\nBrownie do Arrependimento — R$ 12,00. Brownie de chocolate servido morno. O nome é uma referência à vontade de pedir outro pedaço. Contém leite, ovos e glúten.\n\nPudim Sem Julgamento — R$ 10,00. Pudim de leite condensado com calda de caramelo. Contém leite e ovos.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 88,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "2. Cardápio > 2.5 Bebidas e sobremesas"
-    }
-  },
-  {
-    "id": "par_0025",
-    "texto": "3. Ingredientes, alergênicos e personalizações\n\nOs principais ingredientes utilizados pela cozinha são carne bovina, frango, pernil suíno, grão-de-bico, cogumelos, queijos, ovos, vegetais, pães, molhos e temperos. A composição específica de cada produto está descrita na seção do cardápio.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 80,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "3. Ingredientes, alergênicos e personalizações"
-    }
-  },
-  {
-    "id": "par_0026",
-    "texto": "3. Ingredientes, alergênicos e personalizações\n\nProdutos que contêm pão tradicional, pão brioche, pão australiano, pão de leite ou ciabatta normalmente contêm glúten. Queijos, maionese, milk-shake e sobremesas à base de leite podem conter lactose ou derivados de leite. Preparações com ovo incluem o X-Tudo, algumas maioneses e sobremesas.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 95,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "3. Ingredientes, alergênicos e personalizações"
-    }
-  },
-  {
-    "id": "par_0027",
-    "texto": "3. Ingredientes, alergênicos e personalizações\n\nA lanchonete não possui uma cozinha exclusiva para alimentos sem glúten, sem lactose ou livres de outros alergênicos. Clientes com alergias devem conversar com a equipe antes de realizar o pedido. A equipe pode consultar a ficha de ingredientes, mas não pode garantir ausência de contato cruzado.\n\nÉ possível retirar cebola, picles, tomate ou molhos de alguns lanches. Não é possível transformar qualquer lanche em uma receita completamente diferente sem consultar a cozinha. Substituições podem alterar o preço.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 120,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "3. Ingredientes, alergênicos e personalizações"
-    }
-  },
-  {
-    "id": "par_0028",
-    "texto": "4. Funcionamento, pedidos e entrega > 4.1 Horários e endereço\n\nEndereço: Rua das Batatas, 125, Centro, Vila do Picles. Horário: terça-feira a domingo, das 18h às 23h. A lanchonete fecha às segundas-feiras. Em feriados, o funcionamento pode ser anunciado separadamente.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 72,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "4. Funcionamento, pedidos e entrega > 4.1 Horários e endereço"
-    }
-  },
-  {
-    "id": "par_0029",
-    "texto": "4. Funcionamento, pedidos e entrega > 4.2 Entrega\n\nA entrega atende Centro, Jardim da Mostarda e Parque do Pão. O valor da taxa é R$ 5,00 para o Centro, R$ 7,00 para Jardim da Mostarda e R$ 8,00 para Parque do Pão. Pedidos fora dessas regiões devem ser consultados diretamente com a equipe.\n\nO tempo estimado de entrega é de 30 a 50 minutos. Em dias de chuva ou grande movimento, o prazo pode ser maior. O cliente recebe uma estimativa no momento da confirmação.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 116,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "4. Funcionamento, pedidos e entrega > 4.2 Entrega"
-    }
-  },
-  {
-    "id": "par_0030",
-    "texto": "4. Funcionamento, pedidos e entrega > 4.3 Pagamento\n\nSão aceitos dinheiro, cartões de débito e crédito e Pix. O pagamento em dinheiro pode exigir troco; o cliente deve informar a necessidade ao fazer o pedido. A lanchonete não trabalha com fiado, nem mesmo para clientes conhecidos do Bigode.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 70,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "4. Funcionamento, pedidos e entrega > 4.3 Pagamento"
-    }
-  },
-  {
-    "id": "par_0031",
-    "texto": "5. Perguntas frequentes\n\nA lanchonete abre às segundas-feiras?\n\nNão. A Bigode Faminto fecha às segundas-feiras e funciona de terça-feira a domingo, das 18h às 23h.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 3,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 49,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "5. Perguntas frequentes"
-    }
-  },
-  {
-    "id": "par_0032",
-    "texto": "5. Perguntas frequentes\n\nQual é o lanche mais famoso?\n\nO X-Ratão é o lanche mais famoso. Ele contém dois hambúrgueres bovinos de 120 g, queijo prato, bacon, alface, tomate, cebola roxa e molho Bigode.\n\nO X-Tudo acompanha batata palha?",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 4,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 76,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "5. Perguntas frequentes"
-    }
-  },
-  {
-    "id": "par_0033",
-    "texto": "5. Perguntas frequentes\n\nNão. O X-Tudo leva hambúrguer bovino, presunto, muçarela, ovo, bacon, milho, ervilha, alface, tomate, cebola e maionese da casa. Não contém batata palha.\n\nExiste opção vegetariana?\n\nSim. As opções são X-Grilo, feito com hambúrguer de grão-de-bico, e Portobelo Descolado, feito com cogumelo portobello. O Queijo em Crise também não leva carne.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 4,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 117,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "5. Perguntas frequentes"
-    }
-  },
-  {
-    "id": "par_0034",
-    "texto": "5. Perguntas frequentes\n\nA lanchonete garante que um prato não terá contato com carne?\n\nNão. A cozinha utiliza equipamentos compartilhados e não garante ausência de contato cruzado. Clientes com restrições devem consultar a equipe antes de pedir.\n\nÉ possível pedir entrega no Parque do Pão?\n\nSim. A taxa de entrega para o Parque do Pão é R$ 8,00. O prazo estimado é de 30 a 50 minutos, podendo aumentar conforme o movimento.\n\nO X-Calote é de graça?",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 4,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 105,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "5. Perguntas frequentes"
-    }
-  },
-  {
-    "id": "par_0035",
-    "texto": "5. Perguntas frequentes\n\nNão. O X-Calote custa R$ 29,00. O nome é apenas uma brincadeira e todos os pedidos devem ser pagos normalmente.\n\nQual é o lanche mais apimentado?\n\nO X-Furacão é a opção mais apimentada do cardápio. Ele leva queijo pepper jack, jalapeño e molho de pimenta da casa. O molho pode ser servido à parte.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 4,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 93,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "5. Perguntas frequentes"
-    }
-  },
-  {
-    "id": "par_0036",
-    "texto": "6. Regras e informações importantes\n\nOs preços apresentados neste documento são valores fictícios para fins de teste. Em uma operação real, preços, ingredientes, disponibilidade e horários poderiam mudar. Para este exercício, considere as informações deste documento como a referência oficial da Bigode Faminto.\n\nQuando a base não trouxer uma informação, o sistema de atendimento deve informar que não encontrou esse dado e orientar o cliente a consultar a equipe. Não deve inventar ingredientes, preços, promoções, horários ou políticas.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 4,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 107,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "6. Regras e informações importantes"
-    }
-  },
-  {
-    "id": "par_0037",
-    "texto": "6. Regras e informações importantes\n\nA linguagem da marca é descontraída, mas as respostas sobre alergias, segurança alimentar, pagamentos e funcionamento devem ser claras e objetivas. A piada pode acompanhar a informação, mas nunca substituí-la.\n\nFim do documento — Base fictícia criada para experimentos de recuperação e geração com RAG.",
-    "metadados": {
-      "documento": "Base de Conhecimento - Bigode Faminto.pdf",
-      "pagina": 4,
-      "metodo": "paragrafos",
-      "modelo_embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-      "tokens": 73,
-      "tamanho_chunk": 120,
-      "overlap_tokens": 0,
-      "secao": "6. Regras e informações importantes"
-    }
-  }
 ]

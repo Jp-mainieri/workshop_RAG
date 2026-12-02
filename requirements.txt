@@ -1,11 +1,4 @@
-# Versões sem pin de propósito: ainda não foram testadas em ambiente limpo.
-# Depois de rodar tudo uma vez no Colab, trave as versões com `pip freeze`.
-numpy
-pandas
-rank-bm25
+pymupdf 
+chromadb 
 sentence-transformers
-pymupdf
-chromadb
-openai
-requests
-python-dotenv
+rank-bm25
