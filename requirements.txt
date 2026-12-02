@@ -4,6 +4,8 @@ numpy
 pandas
 rank-bm25
 sentence-transformers
+pymupdf
+chromadb
 openai
 requests
 python-dotenv

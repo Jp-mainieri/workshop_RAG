@@ -18,7 +18,7 @@ def main():
     erros = 0
     for q in gab["perguntas"]:
         try:
-            spans = rag.localizar_trechos(doc, q["trechos"])
+            rag.localizar_trechos(doc, q["trechos"])
         except ValueError as e:
             print("ERRO", q["id"], e)
             erros += 1
@@ -26,7 +26,7 @@ def main():
         if not q.get("chaves"):
             print("ERRO", q["id"], "sem palavras-chave")
             erros += 1
-        n = sum(1 for c in chunks if rag._relevante(c, spans, gab["documento"]))
+        n = sum(1 for c in chunks if rag._relevante(c, q["trechos"], gab["documento"]))
         if n == 0:
             print("ERRO", q["id"], "nenhum chunk relevante")
             erros += 1

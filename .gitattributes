@@ -1,0 +1,5 @@
+*.bin binary
+*.pdf binary
+*.sqlite3 binary
+*.xlsx binary
+*.zip binary

@@ -1,70 +1,70 @@
 {
-  "documento": "guia_colaborador.md",
+  "documento": "base_bigode_faminto.md",
   "descricao": "Cada pergunta traz os trechos relevantes (substrings exatas do documento) e palavras-chave para checar a resposta gerada (heurística simples).",
   "perguntas": [
     {
       "id": "q1",
-      "pergunta": "Quantos dias de férias eu tenho direito a cada ano?",
-      "trechos": ["Colaboradores CLT têm direito a 30 dias de férias após cada período de 12 meses de trabalho."],
-      "chaves": ["30"]
+      "pergunta": "Em quais dias e horários a lanchonete funciona?",
+      "trechos": ["A lanchonete funciona de terça-feira a domingo, das 18h às 23h."],
+      "chaves": ["terça", "18h"]
     },
     {
       "id": "q2",
-      "pergunta": "Em quantos períodos posso dividir minhas férias?",
-      "trechos": ["As férias podem ser divididas em até três períodos, e um deles não pode ter menos de 14 dias corridos."],
-      "chaves": ["três", "3 períodos", "tres"]
+      "pergunta": "Qual é o lanche mais famoso da Bigode Faminto?",
+      "trechos": ["O X-Ratão é o lanche mais famoso."],
+      "chaves": ["X-Ratão", "X Ratão"]
     },
     {
       "id": "q3",
-      "pergunta": "Quantos dias por semana posso fazer home office?",
-      "trechos": ["Colaboradores podem trabalhar de casa até 3 dias por semana, mediante acordo com a liderança."],
-      "chaves": ["3 dias", "três dias"]
+      "pergunta": "O X-Tudo acompanha batata palha?",
+      "trechos": ["Não contém batata palha."],
+      "chaves": ["não", "não contém"]
     },
     {
       "id": "q4",
-      "pergunta": "Como solicito a credencial PCD-27?",
-      "trechos": ["Para acessar o ambiente de produção, é necessário solicitar a credencial PCD-27 ao time de Segurança."],
-      "chaves": ["Segurança"]
+      "pergunta": "Quais são as opções vegetarianas?",
+      "trechos": ["Sim. As opções são X-Grilo, feito com hambúrguer de grão-de-bico, e Portobelo Descolado, feito com cogumelo portobello."],
+      "chaves": ["X-Grilo", "Portobelo"]
     },
     {
       "id": "q5",
-      "pergunta": "Qual o limite diário de alimentação em viagens nacionais?",
-      "trechos": ["O limite diário de alimentação é de R$ 120,00 em viagens nacionais."],
-      "chaves": ["120"]
+      "pergunta": "Quais alergênicos declarados estão no X-Grilo?",
+      "trechos": ["A receita contém leite e glúten."],
+      "chaves": ["leite", "glúten"]
     },
     {
       "id": "q6",
-      "pergunta": "Em quanto tempo devo comunicar um incidente de segurança?",
-      "trechos": ["Incidentes de segurança devem ser comunicados ao time de Segurança em até 2 horas após a identificação, pelo canal #incidentes."],
-      "chaves": ["2 horas", "duas horas"]
+      "pergunta": "Qual é a taxa de entrega para o Parque do Pão?",
+      "trechos": ["A taxa de entrega para o Parque do Pão é R$ 8,00."],
+      "chaves": ["8"]
     },
     {
       "id": "q7",
-      "pergunta": "Qual o percentual de reembolso do auxílio educação hoje?",
-      "trechos": ["Atualização de março de 2025: o auxílio educação passou a reembolsar 70% de cursos de graduação e pós-graduação, até R$ 800,00 por mês, e esta regra substitui a anterior."],
-      "chaves": ["70"]
+      "pergunta": "Quanto tempo costuma levar uma entrega?",
+      "trechos": ["O tempo estimado de entrega é de 30 a 50 minutos."],
+      "chaves": ["30", "50"]
     },
     {
       "id": "q8",
-      "pergunta": "Quanto custa incluir um dependente no plano de saúde?",
-      "trechos": ["Dependentes podem ser incluídos mediante pagamento da mensalidade adicional de R$ 310,00 por pessoa."],
-      "chaves": ["310"]
+      "pergunta": "O X-Calote é de graça?",
+      "trechos": ["Não. O X-Calote custa R$ 29,00."],
+      "chaves": ["29"]
     },
     {
       "id": "q9",
-      "pergunta": "O que fazer se eu perder meu notebook?",
-      "trechos": ["Em caso de perda ou roubo, o colaborador deve abrir um chamado no portal de TI em até 24 horas."],
-      "chaves": ["24 horas", "chamado"]
+      "pergunta": "A lanchonete garante que não haverá contato cruzado para quem tem alergia?",
+      "trechos": ["A equipe pode consultar a ficha de ingredientes, mas não pode garantir ausência de contato cruzado."],
+      "chaves": ["não pode garantir", "contato cruzado"]
     },
     {
       "id": "q10",
-      "pergunta": "Quanto recebo de auxílio para trabalhar de casa?",
-      "trechos": ["Quem trabalha de casa recebe um auxílio mensal de R$ 150,00 para internet e energia."],
-      "chaves": ["150"]
+      "pergunta": "Quais formas de pagamento são aceitas?",
+      "trechos": ["São aceitos dinheiro, cartões de débito e crédito e Pix."],
+      "chaves": ["dinheiro", "Pix"]
     }
   ],
   "fora_da_base": [
-    "Qual é o valor do vale-refeição?",
-    "Quantos dias de licença-paternidade a empresa oferece?"
+    "Qual é o desconto de aniversário?",
+    "A lanchonete faz entrega no Bairro do Queijo?"
   ]
 }
