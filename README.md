@@ -4,7 +4,15 @@ Repositório para **dar fork e aprender fazendo**. Um único projeto, uma única
 
 ## Como começar
 
-Você precisa de Python 3.10+ e de uma chave de API de um provedor compatível com OpenAI (por exemplo, Groq).
+Você precisa de uma chave de API do **Groq** (gratuita): crie uma conta em <https://console.groq.com> e gere a chave em <https://console.groq.com/keys>. Use `https://api.groq.com/openai/v1` como `LLM_BASE_URL` e escolha um modelo com suporte a tool calling na lista de <https://console.groq.com/docs/models>.
+
+### Opção 1: GitHub Codespaces (sem instalar nada)
+
+No repositório, clique em **Code → Codespaces → Create codespace on main**. O ambiente é criado com as dependências instaladas e o `.env` copiado do `.env.example`. Basta preencher as chaves (veja abaixo) e abrir os notebooks.
+
+### Opção 2: instalação local
+
+Precisa de Python 3.10+.
 
 ```bash
 git clone https://github.com/Jp-mainieri/workshop_RAG.git
@@ -20,10 +28,10 @@ cp .env.example .env             # Windows: copy .env.example .env
 Abra o `.env` e preencha:
 
 ```
-LLM_API_KEY=         # sua chave
-LLM_BASE_URL=        # ex.: https://api.groq.com/openai/v1
+LLM_API_KEY=         # chave do Groq (https://console.groq.com/keys)
+LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_MODEL=           # modelo com suporte a tool calling
-FIRECRAWL_API_KEY=   # só o instrutor, para a demonstração do bloco 06
+FIRECRAWL_API_KEY=   # só o instrutor, para a demonstração do bloco 06 (https://www.firecrawl.dev, chave em https://www.firecrawl.dev/app/api-keys)
 ```
 
 O `.env` nunca vai para o Git. Depois, abra os notebooks no VS Code ou no Jupyter, selecione o kernel do `.venv` e execute de cima para baixo. Cada notebook deve ser executado **a partir da sua própria pasta** (o VS Code e o Jupyter já fazem isso).
